@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Mouse Memoirs', ui-sans-serif, sans-serif;
+    --font-brand: 'Erica One', cursive;
+
+    --color-erles-bg: #FFF0E0;
+    --color-erles-dark: #4A2E17;
+    --color-erles-darker: #331F0F;
+    --color-erles-red: #CC4A3B;
+    --color-erles-yellow: #FFE480;
+    --color-erles-soft-yellow: #FCEDB4;
+    --color-erles-wheat: #F7E2CD;
+    --color-erles-card: #FFFDF9;
+    --color-erles-muted: #7C5D44;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background-color: var(--color-erles-bg);
+        color: var(--color-erles-dark);
+        font-family: var(--font-sans);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+/* Marquee Ticker */
+@keyframes erles-marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.erles-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: erles-marquee 26s linear infinite;
+}
+
+.erles-marquee-track:hover {
+    animation-play-state: paused;
+}
+
+/* Scroll Reveal */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .erles-marquee-track {
+        animation: none;
+    }
+}
+
+/* WebView Bottom Safe Area Support */
+.webview-safe-bottom {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.webview-page-bottom {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+    .webview-page-bottom {
+        padding-bottom: 0;
+    }
+}
+
+/* Hide scrollbar for horizontal category pills on mobile WebView */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
